@@ -1,0 +1,45 @@
+title: "[Q&A] "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for asking about applytrack! A clear question gets a faster answer.
+        For a confirmed bug or a feature request, please open an issue instead.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: The end goal, not only the step that failed.
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try, and what happened?
+      description: Steps, config or code you used, and the result you expected compared to what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or error
+      description: Server log or browser console output. Never paste your mailbox password or real email contents.
+      render: shell
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: applytrack version or commit, Node version, OS, and mail provider (Gmail, Outlook, ...)
+      placeholder: commit abc1234, Node 24, Ubuntu 24.04, Gmail IMAP
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before posting
+      options:
+        - label: I searched existing discussions and issues.
+          required: true
+        - label: I removed secrets, tokens and personal data from this post.
+          required: true
