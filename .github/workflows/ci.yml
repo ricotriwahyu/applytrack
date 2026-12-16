@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Smoke test the server
+        run: |
+          PORT=3999 DB_PATH=/tmp/smoke.db node src/server.js &
+          for i in $(seq 1 20); do curl -sf http://127.0.0.1:3999/api/health && break; sleep 0.5; done
+          curl -sf -X POST http://127.0.0.1:3999/api/applications \
+            -H 'Content-Type: application/json' \
+            -d '{"company":"Smoke Test Co","position":"Engineer"}' | grep -q '"Smoke Test Co"'
+          curl -sf http://127.0.0.1:3999/ | grep -q '<title>applytrack</title>'
+          kill %1
